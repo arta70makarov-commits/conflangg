@@ -1,0 +1,24 @@
+start: declaration* value
+
+declaration: "var" NAME ":=" value ";"
+
+?value: number
+      | string
+      | dictionary
+      | reference
+
+dictionary: "{" pair* "}"
+pair: NAME ":" value ";"
+
+reference: "?(" NAME ")"
+
+number: NUMBER
+string: STRING
+
+NAME: /[_a-zA-Z]+/
+NUMBER: /[+-]?[0-9]+/
+STRING: /'[^']*'/
+COMMENT: /\/\*([^*]|\*[^\/])*\*\//
+
+%ignore COMMENT
+%ignore /[ \t\r\n]+/
