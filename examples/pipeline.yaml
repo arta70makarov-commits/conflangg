@@ -1,0 +1,11 @@
+image: "registry.local:5000"
+pipeline:
+  project: "warehouse/api"
+  retries: 3
+  stages:
+    build:
+      command: "make build"
+    test:
+      command: "make test"
+    package:
+      command: "make package"

@@ -1,0 +1,11 @@
+collector:
+  endpoint: "/metrics"
+  interval: 15
+  cluster: "prod-eu"
+exporters:
+  prometheus:
+    path: "/api/v1/write"
+    batch: 512
+  graphite:
+    host: "graphite.local"
+    port: 2003
